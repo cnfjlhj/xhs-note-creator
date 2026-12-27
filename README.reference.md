@@ -1,4 +1,6 @@
-## 📕 Auto-Redbook-Skills（已重构版）
+## 📕 Auto-Redbook-Skills 使用参考
+
+本文基于 [Auto-Redbook-Skills](https://github.com/comeonzhj/Auto-Redbook-Skills) 的说明整理。下方命令使用本仓库自带的 [示例文稿](assets/example.md)，效果图来自上游，实际样式以本地渲染为准。
 
 > 自动撰写小红书笔记、生成多主题卡片、可选自动发布的 Skills  
 > 当前版本对渲染脚本和样式系统做了**一次完整重构**，感谢 Cursor 的辅助开发 🙌
@@ -21,16 +23,16 @@
 ## 🖼 主题效果示例
 
 > 所有示例均为 1080×1440px，小红书推荐 3:4 比例
-> 更多示例去 [demo](/demos) 中查看  
+> [查看上游示例目录](https://github.com/comeonzhj/Auto-Redbook-Skills/tree/da1c73a6624d1df1330e161663c3614753d4220b/demos)
 
 |||
 |---|---|
-|![Playful Geometric](demos/playful-geometric/card_1.png)|![Retro](demos/retro/card_1.png)|
-|![Sketch](demos/Sketch/card_1.png)|![Terminal](demos/terminal/card_1.png)|
+|![Playful Geometric](https://raw.githubusercontent.com/comeonzhj/Auto-Redbook-Skills/da1c73a6624d1df1330e161663c3614753d4220b/demos/playful-geometric/card_1.png)|![Retro](https://raw.githubusercontent.com/comeonzhj/Auto-Redbook-Skills/da1c73a6624d1df1330e161663c3614753d4220b/demos/retro/card_1.png)|
+|![Sketch](https://raw.githubusercontent.com/comeonzhj/Auto-Redbook-Skills/da1c73a6624d1df1330e161663c3614753d4220b/demos/Sketch/card_1.png)|![Terminal](https://raw.githubusercontent.com/comeonzhj/Auto-Redbook-Skills/da1c73a6624d1df1330e161663c3614753d4220b/demos/terminal/card_1.png)|
 
 ### Auto-fit 模式示例（自动缩放）
 
-![Auto Fit](demos/auto-fit/card_1.png)
+![Auto Fit](https://raw.githubusercontent.com/comeonzhj/Auto-Redbook-Skills/da1c73a6624d1df1330e161663c3614753d4220b/demos/auto-fit/card_1.png)
 
 ---
 
@@ -39,8 +41,8 @@
 ### 1. 克隆项目
 
 ```bash
-git clone https://github.com/comeonzhj/Auto-Redbook-Skills.git
-cd Auto-Redbook-Skills
+git clone https://github.com/cnfjlhj/xhs-note-creator.git
+cd xhs-note-creator
 ```
 
 可以将本项目放到支持 Skills 的客户端目录，例如：
@@ -73,19 +75,19 @@ npx playwright install chromium
 
 ```bash
 # 最简单用法（默认主题 + 手动分页）
-python scripts/render_xhs.py demos/content.md
+python scripts/render_xhs.py assets/example.md
 
 # 使用自动分页（推荐：内容长短难控）
-python scripts/render_xhs.py demos/content.md -m auto-split
+python scripts/render_xhs.py assets/example.md -m auto-split
 
 # 使用固定尺寸自动缩放（auto-fit）
-python scripts/render_xhs.py demos/content_auto_fit.md -m auto-fit
+python scripts/render_xhs.py assets/example.md -m auto-fit
 
 # 切换主题（例如 Playful Geometric）
-python scripts/render_xhs.py demos/content.md -t playful-geometric -m auto-split
+python scripts/render_xhs.py assets/example.md -t playful-geometric -m auto-split
 
 # 自定义尺寸和像素比
-python scripts/render_xhs.py demos/content.md -t retro -m dynamic --width 1080 --height 1440 --max-height 2160 --dpr 2
+python scripts/render_xhs.py assets/example.md -t retro -m dynamic --width 1080 --height 1440 --max-height 2160 --dpr 2
 ```
 
 **主要参数：**
@@ -109,10 +111,10 @@ python scripts/render_xhs.py demos/content.md -t retro -m dynamic --width 1080 -
 
 ```bash
 # 默认主题 + 手动分页
-node scripts/render_xhs.js demos/content.md
+node scripts/render_xhs.js assets/example.md
 
 # 指定主题 + 自动分页
-node scripts/render_xhs.js demos/content.md -t terminal -m auto-split
+node scripts/render_xhs.js assets/example.md -t terminal -m auto-split
 ```
 
 ---
@@ -156,9 +158,10 @@ python scripts/publish_xhs.py \
 ## 📁 项目结构（重构后）
 
 ```bash
-Auto-Redbook-Skills/
+xhs-note-creator/
 ├── SKILL.md              # 技能描述（Agent 使用说明）
-├── README.md             # 项目文档（你现在看到的）
+├── README.md             # 快速开始
+├── README.reference.md   # 本页
 ├── requirements.txt      # Python 依赖
 ├── package.json          # Node.js 依赖
 ├── env.example.txt       # Cookie 配置示例
@@ -176,14 +179,6 @@ Auto-Redbook-Skills/
 │   ├── retro.css
 │   ├── terminal.css
 │   └── sketch.css
-├── demos/                # 各主题示例渲染结果
-│   ├── content.md
-│   ├── content_auto_fit.md
-│   ├── auto-fit/
-│   ├── playful-geometric/
-│   ├── retro/
-│   ├── Sketch/
-│   └── terminal/
 └── scripts/
     ├── render_xhs.py     # Python 渲染脚本（支持主题 + 分页模式）
     ├── render_xhs.js     # Node.js 渲染脚本
