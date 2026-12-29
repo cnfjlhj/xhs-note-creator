@@ -1,60 +1,67 @@
 # xhs-note-creator
 
-[中文](README.md) | English
+[中文](README.md) · English
 
-This is a standalone Xiaohongshu note-production toolkit spun out from [`ai-collab-playbook`](https://github.com/cnfjlhj/ai-collab-playbook), focused on one thing:
-**turning note copy, card-oriented Markdown, cover generation, content-card rendering, and optional publishing into a reusable workflow.**
+Turn Markdown into a Xiaohongshu cover and a sequence of PNG cards. Want to see the same post in a pencil sketch and a retro palette? Change the theme with `-t` and render to separate folders. No Xiaohongshu login is needed to make the images.
 
-If you want something you can fork and customize as a standalone rendering / publishing toolkit, this repo is easier to use than the mother repo.
+[Theme previews](README.reference.md) · [Sample post](assets/example.md) · [Writing instructions for an assistant](SKILL.md)
 
-## Repository Contents
+## Render the sample
 
-- [`SKILL.md`](SKILL.md): the skill workflow definition
-- [`README.reference.md`](README.reference.md): the original detailed reference document, preserved as-is
-- [`STYLES.md`](STYLES.md): style and theme notes
-- [`assets/`](assets): templates, CSS, example Markdown, and theme files
-- [`scripts/`](scripts): Python and Node rendering / publishing scripts
-- [`package.json`](package.json) / [`requirements.txt`](requirements.txt): dependency manifests
-- [`env.example.txt`](env.example.txt): environment variable example
+Run either set of commands from the repository root. Both use the same source file and save their output in separate directories.
 
-## When to Use It
-
-- You want a workflow from copywriting to rendered Xiaohongshu cards
-- You want theme switching and consistent visual output
-- You want a Xiaohongshu card generator that is easy to fork and customize
-- You want optional publishing support, but do not want publishing to be the only purpose of the repo
-
-## Quick Start
-
-Python rendering:
+**Python** can split long posts by measuring the rendered text.
 
 ```bash
-pip install -r requirements.txt
-playwright install chromium
-python scripts/render_xhs.py assets/example.md -m auto-split
+python -m pip install markdown PyYAML playwright
+python -m playwright install chromium
+python scripts/render_xhs.py assets/example.md -t sketch -m auto-split -o out/sketch
 ```
 
-Node rendering:
+**Node.js** works well when you've already marked page breaks with `---`.
 
 ```bash
 npm install
 npx playwright install chromium
-node scripts/render_xhs.js assets/example.md -t default -m separator
+node scripts/render_xhs.js assets/example.md -t retro -m separator -o out/retro
 ```
 
-Before publishing, prepare your own cookie:
+Open `cover.png` and `card_1.png` in the output folder. To compare themes alone, use the same script and pagination mode twice, changing only the theme and output directory.
+
+## Write your own cards
+
+Set the cover text in `title` and `subtitle`. In `separator` mode, a line containing `---` in the body starts a new card. For example, you can put a question on one card and a hint on the next.
+
+```markdown
+---
+title: "Reading a paper"
+subtitle: "Before lab meeting"
+---
+
+# Take a guess
+
+What's the paper's main claim?
+
+---
+
+# Open the results table
+
+Which row gives the strongest evidence for it?
+```
+
+Try `auto-fit` to keep card dimensions fixed or `dynamic` to vary the height. See [STYLES.md](STYLES.md) for the eight themes and [theme CSS](assets/themes) to adjust type and color.
+
+## Optional publishing
+
+You can post the PNGs manually. To use the [Python publisher](scripts/publish_xhs.py), install the [full dependencies](requirements.txt) and set `XHS_COOKIE` locally using [env.example.txt](env.example.txt) as a guide. Keep cookies and `.env` out of Git.
+
+The two-image check below uses the Python output folder and reads your cookie. Keep `--dry-run` to validate only. Removing it attempts to publish, with private visibility by default. Publishing depends on the platform's endpoints and an active session.
 
 ```bash
-cp env.example.txt .env
+python -m pip install -r requirements.txt
+python scripts/publish_xhs.py --dry-run --title "Layout preview" --images out/sketch/cover.png out/sketch/card_1.png
 ```
 
-## Notes
+For an existing article with images between paragraphs, see [xhs-longform-private-publisher](https://github.com/cnfjlhj/xhs-longform-private-publisher).
 
-- Real publishing depends on platform cookies, login state, and anti-abuse controls
-- Platform or UI changes can break the publishing path
-- Rendering and publishing are separate concerns; this repo is still useful as a standalone card-rendering toolkit even if you never automate publishing
-
-## Origin
-
-- Main repo: <https://github.com/cnfjlhj/ai-collab-playbook>
-- Long-form companion skill in the mother repo: <https://github.com/cnfjlhj/ai-collab-playbook/tree/main/skills/full/xhs-longform-private-publisher>
+This edition comes from [ai-collab-playbook](https://github.com/cnfjlhj/ai-collab-playbook). The [reference guide](README.reference.md) preserves previews, credits and license information from the upstream project, [comeonzhj/Auto-Redbook-Skills](https://github.com/comeonzhj/Auto-Redbook-Skills).
